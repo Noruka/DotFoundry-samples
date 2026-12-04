@@ -1,91 +1,90 @@
-# Ejemplos de DotFoundry
+# DotFoundry samples
 
-Extensiones de ejemplo para [DotFoundry](https://github.com/Noruka/DotFoundry), hechas solo con el paquete
-`DotFoundry.Sdk` de NuGet, como cualquier extensión.
+Sample extensions for [DotFoundry](https://github.com/Noruka/DotFoundry), built only with the `DotFoundry.Sdk` package
+from NuGet, like any other extension.
 
-| Carpeta | Qué enseña |
+| Folder | What it shows |
 | --- | --- |
-| `Acme.Customers` | La muestra didáctica: clientes y facturas de venta con relaciones, campos calculados y computed, consultas, acciones, widgets y Role Center, diagrama, comentarios en línea. |
-| `Fabrikam.Vehicles` | Extensibilidad entre extensiones: extiende la tabla y las páginas de clientes de Acme, se suscribe a sus eventos y amplía su enumerado. |
-| `Northwind.*` | Cinco apps SaaS completas (CRM, soporte, proyectos, reservas, suscripciones) que se apoyan unas en otras. |
+| `Acme.Customers` | The teaching sample: customers and sales invoices with relations, calculated and computed fields, queries, actions, widgets and a Role Center, a diagram and inline comments. |
+| `Fabrikam.Vehicles` | Cross-extension extensibility: it extends Acme's customer table and pages, subscribes to its events and adds values to its enum. |
+| `Northwind.*` | Five complete SaaS apps (CRM, helpdesk, projects, bookings, subscriptions) that build on each other. |
 
-Para empezar una extensión propia, usa la plantilla
-([DotFoundry-extension-template](https://github.com/Noruka/DotFoundry-extension-template) o `dotnet dotfoundry new`), no
-estos proyectos. La guía del SDK está en la [documentación de DotFoundry](https://github.com/Noruka/DotFoundry/tree/master/docs).
+To start your own extension, use the template
+([DotFoundry-extension-template](https://github.com/Noruka/DotFoundry-extension-template) or `dotnet dotfoundry new`),
+not these projects. The SDK guide is in the [DotFoundry documentation](https://github.com/Noruka/DotFoundry/tree/master/docs),
+which is written in Spanish.
 
-## Compilar e instalar
+## Build and install
 
 ```bash
-dotnet build -c Release        # deja el .nupkg de cada muestra en <muestra>/bin/Release
+dotnet build -c Release        # leaves each sample's .nupkg in <sample>/bin/Release
 ```
 
-Sube el `.nupkg` en la página **Extensions** de tu entorno (`Ctrl+K` → Extensions), espera a que quede *Valid* e
-instálalo. El orden importa: `northwind.crm` antes que `northwind.helpdesk` y `northwind.subscriptions`, y
-`acme.customers` antes que `fabrikam.vehicles`. Cada empresa recibe sus datos de partida al instalarse.
+Upload the `.nupkg` on the **Extensions** page of your environment (`Ctrl+K` → Extensions), wait until it is *Valid*
+and install it. Order matters: `northwind.crm` before `northwind.helpdesk` and `northwind.subscriptions`, and
+`acme.customers` before `fabrikam.vehicles`. Each company gets its starting data on installation.
 
-La versión de DotFoundry contra la que se compilan los ejemplos es `DotFoundryVersion` en `Directory.Build.props`; tu
-instancia tiene que ser de esa versión o de una compatible. Para probar contra paquetes de DotFoundry compilados en local,
-descomenta la fuente `local` de `NuGet.Config` (o usa `dotnet build -p:RestoreAdditionalProjectSources=<carpeta>`).
+The DotFoundry version the samples are built against is `DotFoundryVersion` in `Directory.Build.props`; your instance
+must run that version or a compatible one. To test against locally built DotFoundry packages, uncomment the `local`
+source in `NuGet.Config` (or use `dotnet build -p:RestoreAdditionalProjectSources=<folder>`).
 
-Cuando dos páginas de extensiones distintas tienen el mismo caption, la dirección lleva la extensión delante: la lista
-de contactos del CRM está en `/northwind-crm/contacts` porque `Acme.Customers` también tiene «Contacts».
+When two pages from different extensions have the same caption, the address is prefixed with the extension: the CRM's
+contact list is at `/northwind-crm/contacts` because `Acme.Customers` also has "Contacts".
 
-## Las cinco apps
+## The five apps
 
-| Extensión | App | Depende de | Perfil (Role Center) |
+| Extension | App | Depends on | Profile (Role Center) |
 | --- | --- | --- | --- |
-| `northwind.crm` | CRM: cuentas con jerarquía, contactos, oportunidades por etapas (y su embudo en kanban), actividades, previsión de ventas | — | `NW SALES` |
-| `northwind.helpdesk` | Soporte: tickets con SLA por nivel y prioridad, agentes, mensajes, monitor de SLA | `northwind.crm` | `NW SUPPORT` |
-| `northwind.projects` | Proyectos: tareas con dependencias, diagrama de dependencias, tablero de tareas, plan en Gantt, partes de horas, carga por persona | — | `NW PROJECTS` |
-| `northwind.bookings` | Reservas: recursos con horario y días laborables, servicios con duración y margen, disponibilidad, check-in, calendario por recurso | — | `NW FRONT DESK` |
-| `northwind.subscriptions` | Suscripciones: catálogo de planes compartido, seats, descuentos, consumo medido, facturación periódica, MRR, pruebas gratuitas | `northwind.crm` | `NW BILLING` |
+| `northwind.crm` | CRM: accounts with hierarchy, contacts, opportunities by stage (with a kanban pipeline), activities, sales forecast | — | `NW SALES` |
+| `northwind.helpdesk` | Helpdesk: tickets with SLA by tier and priority, agents, messages, SLA monitor | `northwind.crm` | `NW SUPPORT` |
+| `northwind.projects` | Projects: tasks with dependencies, dependency diagram, task board, Gantt plan, timesheets, workload per person | — | `NW PROJECTS` |
+| `northwind.bookings` | Bookings: resources with schedules and working days, services with duration and buffer, availability, check-in, calendar per resource | — | `NW FRONT DESK` |
+| `northwind.subscriptions` | Subscriptions: shared plan catalog, seats, discounts, metered usage, recurring billing, MRR, free trials | `northwind.crm` | `NW BILLING` |
 
-Flujos entre extensiones que validan la fase 3:
+Cross-extension flows:
 
-- **Oportunidad ganada → cliente → prueba gratuita**: la acción *Mark won* del CRM pasa la cuenta a cliente y publica
-  el evento de integración `OpportunityWon`; Subscriptions lo escucha y abre una prueba en el plan más barato.
-- **Ticket resuelto → actividad en el CRM**: Helpdesk publica `TicketResolved` y su propio suscriptor escribe una
-  `Activity` en la tabla del CRM.
-- **La ficha de cuenta la amplían dos extensiones**: Helpdesk le añade la extensión de tabla `AccountSupport` (nivel de
-  soporte), el grupo *Support* justo detrás de *General* (`AddAfter`) y la parte de tickets delante de la de contactos
-  (`AddBefore`), y la acción *New ticket*; Subscriptions, la parte de suscripciones y la acción *Start trial*. Las dos impiden borrar una cuenta con tickets abiertos o suscripciones vivas
-  (`OnBeforeDelete` sobre la tabla de otra extensión).
-- **Páginas compuestas** (25/11/2026): la lista de oportunidades del CRM pone debajo de la tabla una fila con las
-  actividades de la oportunidad seleccionada y un resumen (`Content`, `Row`, `Span`) y las estadísticas de su cuenta en
-  el panel izquierdo (`Start`); la ficha de cuenta tiene en el panel derecho los datos del contacto elegido en su
-  subpágina de contactos (`FromPart`).
+- **Opportunity won → customer → free trial**: the CRM's *Mark won* action turns the account into a customer and
+  publishes the `OpportunityWon` integration event; Subscriptions listens to it and opens a trial on the cheapest plan.
+- **Ticket resolved → CRM activity**: Helpdesk publishes `TicketResolved` and its own subscriber writes an `Activity`
+  into the CRM table.
+- **The account card is extended by two extensions**: Helpdesk adds the `AccountSupport` table extension (support tier),
+  the *Support* group right after *General* (`AddAfter`), the tickets part before the contacts part (`AddBefore`) and
+  the *New ticket* action; Subscriptions adds the subscriptions part and the *Start trial* action. Both prevent deleting
+  an account with open tickets or live subscriptions (`OnBeforeDelete` on another extension's table).
+- **Composite pages**: below the table, the CRM's opportunity list shows a row with the selected opportunity's
+  activities and a summary (`Content`, `Row`, `Span`), and its account's statistics in the left pane (`Start`); the
+  account card shows the contact selected in its contacts subpage in the right pane (`FromPart`).
 
-## Qué ejercita cada parte del SDK
+## Which SDK features each sample exercises
 
-| Capacidad | Dónde |
+| Feature | Where |
 | --- | --- |
-| Claves compuestas, de enumerado y autoincrementales | `SlaPolicy` (nivel + prioridad), `ResourceService`, `TaskDependency`; `Ticket`, `Booking`, `Subscription`… con `[AutoIncrement]` |
-| Relaciones (con `OnDelete` SetNull y Cascade, autorrelación, entre extensiones, hacia tabla compartida) | `Account.ParentNo`, `UsageRecord.SubscriptionNo`, `Ticket.AccountNo`, `Subscription.PlanCode` |
-| Relaciones con filtro y condicionales, renombrar registros (03/12/2026) | `Opportunity.ContactNo` (solo contactos de la cuenta, `FIELD(AccountNo)`), `Activity.RelatedNo` (cuenta u oportunidad abierta según *Related To*); la clave de una cuenta o una oportunidad se cambia en su ficha |
-| Campos calculados Sum, Count, Exist, Average, Min, Max, Lookup con filtros de campo y constantes | `Account` (pipeline, ganado, media, última actividad), `Project` (progreso, horas), `Subscription` (facturado, pendiente, consumo sin facturar) |
-| Tabla compartida entre empresas | `Plan` (`DataPerCompany = false`), sembrada por la instalación por entorno |
-| `[Flags]`, insignias por `[Style]`, hora, estrellas, color, imagen, texto enriquecido, deslizador, contador, grupo de botones | `Resource.WorkingDays`, estados de todas las tablas, `Booking.StartTime`, `Account.Rating`, `Service` |
-| Lista, ficha (Cards, FastTabs, Tabs), ListPart, FactBox, diagrama en capas y jerárquico | todas; `AccountHierarchy` (`Parent`), `TaskDependencyDiagram` (enlaces editables) |
-| Calendario, kanban y Gantt | `BookingCalendar`, `OpportunityPipeline`, `TaskBoard` (con orden y límite), `ProjectGantt` (con dependencias) |
-| Totales de lista, gráficos por periodo, indicadores comparados y páginas incrustadas (13/11/2026) | lista de oportunidades (`Total()` de importe y ponderado, media de probabilidad), oportunidades de una cuenta (`ShowCount()`), *Won by month* (`GroupBy(ClosedOn, DatePeriod.Month)`), *Won this month* con `Compare()`; `AccountCard` y `AccountHierarchy` incrustables con las acciones de API `embedLink` y `hierarchyLink` |
-| Búsqueda, drill-down y lookup (03/12/2026) | En `Acme.Customers`: `Customer` con `LookupPage = typeof(CustomerList)` (la lista completa del lookup de la factura) y `SalesInvoice` con `DrillDownPage = typeof(SalesInvoiceList)` (lo que abren *Balance* e *Invoice Count*) |
-| Consultas declarativas (03/12/2026) | En `Acme.Customers`: `CustomerSales` (clientes no bloqueados unidos a sus facturas, por año, con importe y número de facturas y un campo de filtro de fecha), su lista *Customer Sales* con drill-down a las facturas, el gráfico *Sales by year* del Role Center y la API `acme/sales/v1.0/customerSales` |
-| Correo saliente (03/12/2026) | `CrmSetup.EmailAccount` (`[EmailAccountCode]`, grupo *Email* de *CRM Setup*) y la acción «Send welcome email» de `AccountCard`: encola un correo HTML con la cuenta como origen en el buzón elegido (o el por defecto) y apunta una actividad |
-| Diálogos y triggers de página (03/12/2026) | *My Opportunities* (`IOnOpenPage`: filtro oculto por el comercial y *Closed = No* por defecto); `OpportunityCard`: `IOnNewRecord` (comercial y cierre a un mes), `IOnQueryClosePage` (pregunta si se sale sin importe), «…» del título (`AssistEdit` con `StrMenuAsync`), *Move to stage* (`StrMenuAsync<OpportunityStage>`), *Mark as won* que pregunta si no hay importe y *Compact view*/*Full view* con `[PageState]` y `Visible(nameof(IsFull))` ([diálogos y triggers](dialogos-triggers.md)) |
-| Asistentes y diarios (03/12/2026) | CRM: el asistente *Set up CRM* (`CrmSetupWizard`, estado virtual `crm_setup_wizard`, pasos con `Validate`, uno opcional con `When`) desde la acción «Setup wizard» de *CRM Setup*; Projects 1.2: el diario *Time Journal* (`TimeJournal`, lotes `time_journal_batch` con «DEFAULT» creado al abrir, total de horas) cuya acción *Post* pasa las líneas a partes de horas y vacía el lote |
-| Registro de cambios (20/11/2026) | `AccountCard` con `card.ChangeLog()`: el FactBox *Change Log* con los últimos cambios de la cuenta |
-| Inserción en línea (`DelayedInsert`) | actividades, mensajes de ticket, servicios de un recurso, consumo, partes de horas, matriz de SLA; en ficha, la de cuenta del CRM (se numera e inserta al añadir el primer contacto o al salir) |
-| Acciones de página en todas las áreas, con confirmación, destructivas, con servicios inyectados, asíncronas | p. ej. *Advance stage*, *Escalate*, *Free slots today* (`IAvailability`), *Run billing now* (`IJobScheduler`), *Mark paid* |
-| Extensiones de tabla y de página | `AccountSupport`, `AccountCardSupport`, `AccountListSupport`, `AccountCardSubscriptions` |
-| Suscriptores de tabla (antes/después de insertar, modificar, borrar, validar) y eventos de integración | `TicketEvents`, `TaskEvents`, `BookingEvents`, `SubscriptionEvents` |
-| Instalación por entorno y por empresa, upgrade con etiquetas | los cinco `*Lifecycle` |
-| Servicios propios (`IExtensionStartup`) y reloj del host (`TimeProvider`) | `IPipelineForecast`, `IWorkloadService`, `IAvailability`, `IBillingEngine` |
-| Jobs recurrentes y bajo demanda | `sla-monitor`, `mark-no-shows`, `billing-run`; en Fabrikam, `add-daily-mileage` con reintentos (`MaxAttempts = 3`, 5 minutos) y el parámetro declarado `km` ([cola de trabajos](cola-trabajos.md), 03/12/2026) |
-| Filtros: vistas, `[FlowFilter(Filter = …)]`, `[FlowFilterField]`, fechas relativas en widgets | vistas *Open*/*Overdue* de tareas, oportunidades y tickets; `Agent.OpenTickets`; `Project.DateFilter`; indicadores «vencidas» con `<t` |
-| Conjuntos de permisos en código | diez, dos por app (completo y de lectura o de mostrador) |
-| Role Centers con indicadores, listas, gráficos y enlaces | uno por perfil |
+| Composite, enum and auto-increment keys | `SlaPolicy` (tier + priority), `ResourceService`, `TaskDependency`; `Ticket`, `Booking`, `Subscription`… with `[AutoIncrement]` |
+| Relations (with `OnDelete` SetNull and Cascade, self-relation, cross-extension, to a shared table) | `Account.ParentNo`, `UsageRecord.SubscriptionNo`, `Ticket.AccountNo`, `Subscription.PlanCode` |
+| Filtered and conditional relations, renaming records | `Opportunity.ContactNo` (only the account's contacts, `FIELD(AccountNo)`), `Activity.RelatedNo` (account or open opportunity depending on *Related To*); an account's or opportunity's key can be changed on its card |
+| Calculated fields Sum, Count, Exist, Average, Min, Max, Lookup with field and constant filters | `Account` (pipeline, won, average, last activity), `Project` (progress, hours), `Subscription` (billed, outstanding, unbilled usage) |
+| Table shared across companies | `Plan` (`DataPerCompany = false`), seeded by the per-environment installation |
+| `[Flags]`, badges via `[Style]`, time, rating stars, color, image, rich text, slider, counter, button group | `Resource.WorkingDays`, status fields of every table, `Booking.StartTime`, `Account.Rating`, `Service` |
+| List, card (Cards, FastTabs, Tabs), ListPart, FactBox, layered and hierarchical diagram | all of them; `AccountHierarchy` (`Parent`), `TaskDependencyDiagram` (editable links) |
+| Calendar, kanban and Gantt | `BookingCalendar`, `OpportunityPipeline`, `TaskBoard` (with ordering and WIP limit), `ProjectGantt` (with dependencies) |
+| List totals, charts by period, compared cues and embedded pages | opportunity list (`Total()` of amount and weighted amount, average probability), an account's opportunities (`ShowCount()`), *Won by month* (`GroupBy(ClosedOn, DatePeriod.Month)`), *Won this month* with `Compare()`; `AccountCard` and `AccountHierarchy` embeddable through the `embedLink` and `hierarchyLink` API actions |
+| Search, drill-down and lookup | In `Acme.Customers`: `Customer` with `LookupPage = typeof(CustomerList)` (the full list behind the invoice's lookup) and `SalesInvoice` with `DrillDownPage = typeof(SalesInvoiceList)` (what *Balance* and *Invoice Count* open) |
+| Declarative queries | In `Acme.Customers`: `CustomerSales` (non-blocked customers joined to their invoices, by year, with amount and invoice count and a date filter field), its *Customer Sales* list with drill-down to the invoices, the *Sales by year* Role Center chart and the `acme/sales/v1.0/customerSales` API |
+| Outgoing email | `CrmSetup.EmailAccount` (`[EmailAccountCode]`, *Email* group of *CRM Setup*) and the "Send welcome email" action of `AccountCard`: it queues an HTML email with the account as source in the chosen (or default) mailbox and logs an activity |
+| Page dialogs and triggers | *My Opportunities* (`IOnOpenPage`: hidden filter by salesperson and *Closed = No* by default); `OpportunityCard`: `IOnNewRecord` (salesperson and close date one month out), `IOnQueryClosePage` (asks before leaving without an amount), the title's "…" (`AssistEdit` with `StrMenuAsync`), *Move to stage* (`StrMenuAsync<OpportunityStage>`), *Mark as won* asking when there is no amount, and *Compact view*/*Full view* with `[PageState]` and `Visible(nameof(IsFull))` |
+| Wizards and worksheets | CRM: the *Set up CRM* wizard (`CrmSetupWizard`, virtual state `crm_setup_wizard`, steps with `Validate`, an optional one with `When`) from the "Setup wizard" action of *CRM Setup*; Projects 1.2: the *Time Journal* worksheet (`TimeJournal`, `time_journal_batch` batches with "DEFAULT" created on open, total hours) whose *Post* action moves the lines to timesheets and empties the batch |
+| Change log | `AccountCard` with `card.ChangeLog()`: the *Change Log* FactBox with the account's latest changes |
+| Inline insertion (`DelayedInsert`) | activities, ticket messages, a resource's services, usage, timesheets, SLA matrix; on a card, the CRM's account card (numbered and inserted when the first contact is added or on leaving) |
+| Page actions in every area, with confirmation, destructive, with injected services, asynchronous | e.g. *Advance stage*, *Escalate*, *Free slots today* (`IAvailability`), *Run billing now* (`IJobScheduler`), *Mark paid* |
+| Table and page extensions | `AccountSupport`, `AccountCardSupport`, `AccountListSupport`, `AccountCardSubscriptions` |
+| Table subscribers (before/after insert, modify, delete, validate) and integration events | `TicketEvents`, `TaskEvents`, `BookingEvents`, `SubscriptionEvents` |
+| Per-environment and per-company installation, upgrades with tags | the five `*Lifecycle` classes |
+| Custom services (`IExtensionStartup`) and the host clock (`TimeProvider`) | `IPipelineForecast`, `IWorkloadService`, `IAvailability`, `IBillingEngine` |
+| Recurring and on-demand jobs | `sla-monitor`, `mark-no-shows`, `billing-run`; in Fabrikam, `add-daily-mileage` with retries (`MaxAttempts = 3`, 5 minutes) and the declared parameter `km` |
+| Filters: views, `[FlowFilter(Filter = …)]`, `[FlowFilterField]`, relative dates in widgets | *Open*/*Overdue* views of tasks, opportunities and tickets; `Agent.OpenTickets`; `Project.DateFilter`; "overdue" cues with `<t` |
+| Permission sets in code | ten, two per app (full and read-only or front desk) |
+| Role Centers with cues, lists, charts and links | one per profile |
 
+## License
 
-## Licencia
-
-[MIT-0](LICENSE): copia lo que quieras sin condiciones.
+[MIT-0](LICENSE): copy whatever you want, no conditions.
