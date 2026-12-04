@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Versión de los paquetes de DotFoundry (DotFoundry.Sdk) con la que se compilan los ejemplos. -->
+    <DotFoundryVersion>0.1.0</DotFoundryVersion>
+    <PackageLicenseExpression>MIT-0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Noruka/DotFoundry-samples</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Noruka/DotFoundry-samples</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+</Project>

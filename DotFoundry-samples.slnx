@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Acme.Customers/Acme.Customers.csproj" />
+  <Project Path="Fabrikam.Vehicles/Fabrikam.Vehicles.csproj" />
+  <Project Path="Northwind.Crm/Northwind.Crm.csproj" />
+  <Project Path="Northwind.Helpdesk/Northwind.Helpdesk.csproj" />
+  <Project Path="Northwind.Projects/Northwind.Projects.csproj" />
+  <Project Path="Northwind.Bookings/Northwind.Bookings.csproj" />
+  <Project Path="Northwind.Subscriptions/Northwind.Subscriptions.csproj" />
+</Solution>

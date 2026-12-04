@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Acme.Customers</RootNamespace>
+    <PackageId>acme.customers</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Acme</Authors>
+    <Description>Extensión de ejemplo: una tabla sencilla con su lista y su ficha. Solo referencia DotFoundry.Sdk.</Description>
+    <PackageTags>dotfoundry-extension</PackageTags>
+    <IsPackable>true</IsPackable>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DotFoundry.Sdk" Version="$(DotFoundryVersion)" />
+  </ItemGroup>
+</Project>
