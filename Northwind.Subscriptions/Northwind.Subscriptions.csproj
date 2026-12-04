@@ -12,5 +12,6 @@
   <ItemGroup>
     <PackageReference Include="DotFoundry.Sdk" Version="$(DotFoundryVersion)" />
     <!-- The extension this one depends on: PrivateAssets keeps the .nupkg from declaring or bundling it; the host already loads it. -->
+    <ProjectReference Include="..\Northwind.Crm\Northwind.Crm.csproj" PrivateAssets="all" />
   </ItemGroup>
 </Project>

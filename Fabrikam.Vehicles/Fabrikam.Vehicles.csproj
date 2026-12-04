@@ -12,5 +12,6 @@
   <ItemGroup>
     <PackageReference Include="DotFoundry.Sdk" Version="$(DotFoundryVersion)" />
     <!-- The extension it depends on: PrivateAssets keeps the .nupkg from declaring or including it; the host already loads it. -->
+    <ProjectReference Include="..\Acme.Customers\Acme.Customers.csproj" PrivateAssets="all" />
   </ItemGroup>
 </Project>
