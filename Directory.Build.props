@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <!-- Versión de los paquetes de DotFoundry (DotFoundry.Sdk) con la que se compilan los ejemplos. -->
+    <!-- Version of the DotFoundry packages (DotFoundry.Sdk) the samples are built against. -->
     <DotFoundryVersion>0.1.0</DotFoundryVersion>
     <PackageLicenseExpression>MIT-0</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/Noruka/DotFoundry-samples</PackageProjectUrl>

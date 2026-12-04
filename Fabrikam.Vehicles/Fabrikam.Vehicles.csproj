@@ -4,14 +4,13 @@
     <PackageId>fabrikam.vehicles</PackageId>
     <Version>1.0.0</Version>
     <Authors>Fabrikam</Authors>
-    <Description>Extensión de prueba del ciclo completo: se empaqueta con dotnet pack, se sube en /system/extensions, se valida y se instala en caliente.</Description>
+    <Description>Full-lifecycle test extension: packed with dotnet pack, uploaded at /system/extensions, validated and installed at runtime.</Description>
     <PackageTags>dotfoundry-extension</PackageTags>
     <IsPackable>true</IsPackable>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="DotFoundry.Sdk" Version="$(DotFoundryVersion)" />
-    <!-- La extensión de la que depende: PrivateAssets evita que el .nupkg la declare o la incluya; en el host ya está cargada. -->
-    <ProjectReference Include="..\Acme.Customers\Acme.Customers.csproj" PrivateAssets="all" />
+    <!-- The extension it depends on: PrivateAssets keeps the .nupkg from declaring or including it; the host already loads it. -->
   </ItemGroup>
 </Project>
