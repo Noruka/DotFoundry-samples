@@ -6,7 +6,7 @@
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!-- Version of the DotFoundry packages (DotFoundry.Sdk) the samples are built against. -->
-    <DotFoundryVersion>0.1.0</DotFoundryVersion>
+    <DotFoundryVersion>0.1.1</DotFoundryVersion>
     <PackageLicenseExpression>MIT-0</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/Noruka/DotFoundry-samples</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Noruka/DotFoundry-samples</RepositoryUrl>
