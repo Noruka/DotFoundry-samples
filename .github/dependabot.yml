@@ -1,0 +1,18 @@
+# Weekly updates of the NuGet packages (DotFoundryVersion in Directory.Build.props) and of the workflow actions.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dotfoundry:
+        patterns: ['DotFoundry.*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Bug or proposal for DotFoundry itself
+    url: https://github.com/Noruka/DotFoundry/issues/new/choose
+    about: Problems with the framework, the SDK or the tools go to the main repository.
+  - name: Security vulnerability
+    url: https://github.com/Noruka/DotFoundry/security/advisories/new
+    about: Report it privately, never in a public issue.
+  - name: Question
+    url: https://github.com/Noruka/DotFoundry/discussions
+    about: Ask how to build something with DotFoundry.

@@ -1,5 +1,7 @@
 # DotFoundry samples
 
+[![CI](https://github.com/Noruka/DotFoundry-samples/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Noruka/DotFoundry-samples/actions/workflows/ci.yml)
+
 Sample extensions for [DotFoundry](https://github.com/Noruka/DotFoundry), built only with the `DotFoundry.Sdk` package
 from NuGet, like any other extension.
 
@@ -88,3 +90,5 @@ Cross-extension flows:
 ## License
 
 [MIT-0](LICENSE): copy whatever you want, no conditions.
+
+Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: [SECURITY.md](SECURITY.md).
