@@ -9,11 +9,16 @@ namespace Northwind.Crm;
 /// <see cref="OnValidate"/>; winning or losing closes it (page actions and the <see cref="OpportunityWon"/> integration event).
 /// </summary>
 [Table("opportunity"), Caption("Opportunity")]
-public class Opportunity : TableEntity
+public class Opportunity : TableEntity, ITableRelations<Opportunity>, IComputedFields<Opportunity>
 {
+    // Only contacts of the opportunity's account: the dropdown filters them and saving another one fails.
+    public static void Relations(RelationBuilder<Opportunity> r)
+        => r.Field(x => x.ContactNo).To<Contact>().Where((x, c) => c.AccountNo == x.AccountNo)
+            .Display(c => c.Name).OnDelete(RelationDelete.SetNull);
+
     [Key, MaxLength(20)]
     [Field("no"), Caption("No.")]
-    [NumberSeries(typeof(CrmSetup), nameof(CrmSetup.OpportunityNos))]
+    [NumberSeries<CrmSetup>(nameof(CrmSetup.OpportunityNos))]
     public string No { get; set; } = string.Empty;
 
     [MaxLength(100)]
@@ -22,12 +27,10 @@ public class Opportunity : TableEntity
 
     [MaxLength(20)]
     [Field("account_no"), Caption("Account No.")]
-    [TableRelation(typeof(Account), DisplayField = nameof(Account.Name))]
+    [TableRelation<Account>(DisplayField = nameof(Account.Name))]
     public string AccountNo { get; set; } = string.Empty;
 
-    // Only contacts of the opportunity's account: the dropdown filters them and saving another one fails.
     [Field("contact_no"), Caption("Contact No.")]
-    [TableRelation(typeof(Contact), DisplayField = nameof(Contact.Name), OnDelete = RelationDelete.SetNull, Filter = "AccountNo=FIELD(AccountNo)")]
     public int? ContactNo { get; set; }
 
     [Field("stage"), Caption("Stage")]
@@ -64,13 +67,11 @@ public class Opportunity : TableEntity
 
     [MaxLength(100)]
     [Field("account_name"), Caption("Account Name")]
-    [FlowField(FlowMethod.Lookup, typeof(Account), nameof(Account.Name))]
-    [FlowFilter(nameof(Account.No), Field = nameof(AccountNo))]
+    [Computed]
     public string? AccountName { get; set; }
 
     [Field("activity_count"), Caption("Activities")]
-    [FlowField(FlowMethod.Count, typeof(Activity))]
-    [FlowFilter(nameof(Activity.OpportunityNo), Field = nameof(No))]
+    [Computed]
     public int ActivityCount { get; set; }
 
     /// <summary>Default probability for each stage.</summary>
@@ -118,5 +119,11 @@ public class Opportunity : TableEntity
                 break;
         }
         Recalculate();
+    }
+
+    public static void Computed(ComputedBuilder<Opportunity> c)
+    {
+        c.Field(x => x.AccountName).Lookup<Account>(a => a.Name, (x, a) => a.No == x.AccountNo);
+        c.Field(x => x.ActivityCount).Count<Activity>((x, a) => a.OpportunityNo == x.No);
     }
 }

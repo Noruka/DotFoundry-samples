@@ -9,7 +9,7 @@ namespace Northwind.Bookings;
 /// service, is open on that day and time, and does not overlap another booking.
 /// </summary>
 [Table("booking"), Caption("Booking")]
-public class Booking : TableEntity
+public class Booking : TableEntity, IComputedFields<Booking>
 {
     [Key, AutoIncrement]
     [Field("no"), Caption("No.")]
@@ -17,12 +17,12 @@ public class Booking : TableEntity
 
     [MaxLength(20)]
     [Field("resource_code"), Caption("Resource")]
-    [TableRelation(typeof(Resource), DisplayField = nameof(Resource.Name))]
+    [TableRelation<Resource>(DisplayField = nameof(Resource.Name))]
     public string ResourceCode { get; set; } = string.Empty;
 
     [MaxLength(20)]
     [Field("service_code"), Caption("Service")]
-    [TableRelation(typeof(Service), DisplayField = nameof(Service.Name))]
+    [TableRelation<Service>(DisplayField = nameof(Service.Name))]
     public string ServiceCode { get; set; } = string.Empty;
 
     [Field("date"), Caption("Date")]
@@ -77,14 +77,12 @@ public class Booking : TableEntity
 
     [MaxLength(80)]
     [Field("resource_name"), Caption("Resource Name")]
-    [FlowField(FlowMethod.Lookup, typeof(Resource), nameof(Resource.Name))]
-    [FlowFilter(nameof(Resource.Code), Field = nameof(ResourceCode))]
+    [Computed]
     public string? ResourceName { get; set; }
 
     [MaxLength(80)]
     [Field("service_name"), Caption("Service Name")]
-    [FlowField(FlowMethod.Lookup, typeof(Service), nameof(Service.Name))]
-    [FlowFilter(nameof(Service.Code), Field = nameof(ServiceCode))]
+    [Computed]
     public string? ServiceName { get; set; }
 
     public void SetStatus(BookingStatus status) => Status = status;
@@ -133,5 +131,11 @@ public class Booking : TableEntity
         EndTime = StartTime.AddMinutes(service.DurationMinutes + service.BufferMinutes);
         if (overwritePrice) Price = service.Price * Math.Max(1, Attendees);
         return service;
+    }
+
+    public static void Computed(ComputedBuilder<Booking> c)
+    {
+        c.Field(x => x.ResourceName).Lookup<Resource>(r => r.Name, (x, r) => r.Code == x.ResourceCode);
+        c.Field(x => x.ServiceName).Lookup<Service>(s => s.Name, (x, s) => s.Code == x.ServiceCode);
     }
 }
