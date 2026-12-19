@@ -63,8 +63,8 @@ Cross-extension flows:
 | --- | --- |
 | Composite, enum and auto-increment keys | `SlaPolicy` (tier + priority), `ResourceService`, `TaskDependency`; `Ticket`, `Booking`, `Subscription`… with `[AutoIncrement]` |
 | Relations (with `OnDelete` SetNull and Cascade, self-relation, cross-extension, to a shared table) | `Account.ParentNo`, `UsageRecord.SubscriptionNo`, `Ticket.AccountNo`, `Subscription.PlanCode` |
-| Filtered and conditional relations, renaming records | `Opportunity.ContactNo` (only the account's contacts, `FIELD(AccountNo)`), `Activity.RelatedNo` (account or open opportunity depending on *Related To*); an account's or opportunity's key can be changed on its card |
-| Calculated fields Sum, Count, Exist, Average, Min, Max, Lookup with field and constant filters | `Account` (pipeline, won, average, last activity), `Project` (progress, hours), `Subscription` (billed, outstanding, unbilled usage) |
+| Filtered and conditional relations, renaming records | `Opportunity.ContactNo` (only the account's contacts, `Where((x, c) => c.AccountNo == x.AccountNo)` in `ITableRelations<Opportunity>`), `Activity.RelatedNo` (account or open opportunity depending on *Related To*); an account's or opportunity's key can be changed on its card |
+| Calculated fields Sum, Count, Exist, Average, Min, Max, Lookup with field and constant conditions (`IComputedFields<T>`) | `Account` (pipeline, won, average, last activity), `Project` (progress, hours), `Subscription` (billed, outstanding, unbilled usage) |
 | Table shared across companies | `Plan` (`DataPerCompany = false`), seeded by the per-environment installation |
 | `[Flags]`, badges via `[Style]`, time, rating stars, color, image, rich text, slider, counter, button group | `Resource.WorkingDays`, status fields of every table, `Booking.StartTime`, `Account.Rating`, `Service` |
 | List, card (Cards, FastTabs, Tabs), ListPart, FactBox, layered and hierarchical diagram | all of them; `AccountHierarchy` (`Parent`), `TaskDependencyDiagram` (editable links) |
@@ -83,7 +83,7 @@ Cross-extension flows:
 | Per-environment and per-company installation, upgrades with tags | the five `*Lifecycle` classes |
 | Custom services (`IExtensionStartup`) and the host clock (`TimeProvider`) | `IPipelineForecast`, `IWorkloadService`, `IAvailability`, `IBillingEngine` |
 | Recurring and on-demand jobs | `sla-monitor`, `mark-no-shows`, `billing-run`; in Fabrikam, `add-daily-mileage` with retries (`MaxAttempts = 3`, 5 minutes) and the declared parameter `km` |
-| Filters: views, `[FlowFilter(Filter = …)]`, `[FlowFilterField]`, relative dates in widgets | *Open*/*Overdue* views of tasks, opportunities and tickets; `Agent.OpenTickets`; `Project.DateFilter`; "overdue" cues with `<t` |
+| Filters: views, FlowField conditions (`Matches`, `MatchesFilter`), `[FlowFilterField]`, relative dates in widgets | *Open*/*Overdue* views of tasks, opportunities and tickets; `Agent.OpenTickets`; `Project.DateFilter`; "overdue" cues with `<t` |
 | Permission sets in code | ten, two per app (full and read-only or front desk) |
 | Role Centers with cues, lists, charts and links | one per profile |
 
